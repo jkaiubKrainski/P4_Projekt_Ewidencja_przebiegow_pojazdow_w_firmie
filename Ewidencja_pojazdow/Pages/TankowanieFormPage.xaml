@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_pojazdow.Pages.TankowanieFormPage"
+             Title="Dodaj tankowanie"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="0">
+
+            <!-- Pojazd -->
+            <Label Text="POJAZD"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Picker x:Name="PickerPojazd"
+                        Title="Wybierz pojazd..."
+                        TextColor="#212121"
+                        TitleColor="#6E6E6E"
+                        HorizontalOptions="Fill"
+                        Margin="12,4"/>
+            </Border>
+
+            <!-- Data -->
+            <Label Text="DATA TANKOWANIA"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Padding="16,10"
+                    Margin="0,0,0,16">
+                <DatePicker x:Name="DatePickerData"
+                            Format="dd.MM.yyyy"
+                            TextColor="#212121"
+                            HorizontalOptions="Fill"/>
+            </Border>
+
+            <!-- Litry -->
+            <Label Text="LITRY PALIWA"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Entry x:Name="EntryLitry"
+                       Placeholder="np. 45.5"
+                       TextColor="#212121"
+                       PlaceholderColor="#6E6E6E"
+                       TextChanged="OnCenaZaLitrChanged"
+                       Margin="12,4"/>
+            </Border>
+
+            <!-- Kwota -->
+            <Label Text="KWOTA (PLN)"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Entry x:Name="EntryKwota"
+                       Placeholder="np. 200.50"
+                       TextColor="#212121"
+                       PlaceholderColor="#6E6E6E"
+                       TextChanged="OnCenaZaLitrChanged"
+                       Margin="12,4"/>
+            </Border>
+
+            <!-- Cena za litr -->
+            <Border BackgroundColor="#FFF3E0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="16,14"
+                    Margin="0,0,0,24">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="Cena za litr:"
+                           FontSize="15" TextColor="#444"
+                           VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           x:Name="LblCenaZaLitr"
+                           Text="— PLN/L"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="#FF9800"
+                           HorizontalOptions="End"/>
+                </Grid>
+            </Border>
+
+            <!-- Zapisz -->
+            <Button Text="Zapisz tankowanie"
+                    Clicked="OnZapiszClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="52"
+                    Margin="0,0,0,24"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

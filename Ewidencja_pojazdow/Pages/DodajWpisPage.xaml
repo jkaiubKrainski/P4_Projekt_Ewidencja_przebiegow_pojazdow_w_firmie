@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_pojazdow.Pages.DodajWpisPage"
+             Title="Nowy Przejazd"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="0">
+
+            <!-- Pojazd -->
+            <Label Text="POJAZD"
+                   FontSize="11" FontAttributes="Bold" TextColor="Black"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Picker x:Name="PickerPojazd"
+                        Title="Wybierz pojazd..."
+                    TextColor="#212121"
+                    TitleColor="#6E6E6E"
+                        HorizontalOptions="Fill"
+                        Margin="12,4"/>
+            </Border>
+
+            <!-- Data -->
+            <Label Text="DATA PRZEJAZDU"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Padding="16,10"
+                    Margin="0,0,0,16">
+                <DatePicker x:Name="DatePickerData"
+                            Format="dd.MM.yyyy"
+                            TextColor="#212121"
+                            DateSelected="OnDateChanged"
+                            HorizontalOptions="Fill"/>
+            </Border>
+
+            <!-- Kierowca -->
+            <Label Text="KIEROWCA"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Entry x:Name="EntryKierowca"
+                       Placeholder="Imię i nazwisko kierowcy"
+                      TextColor="#212121"
+                      PlaceholderColor="#6E6E6E"
+                       Margin="12,4"/>
+            </Border>
+
+            <!-- Cel podróży -->
+            <Label Text="CEL PODRÓŻY"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Entry x:Name="EntryCelPodrozy"
+                       Placeholder="np. Spotkanie z klientem"
+                      TextColor="#212121"
+                      PlaceholderColor="#6E6E6E"
+                       Margin="12,4"/>
+            </Border>
+
+            <!-- Trasa -->
+            <Label Text="TRASA"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#E0E0E0"
+                    Margin="0,0,0,16">
+                <Entry x:Name="EntryTrasa"
+                       Placeholder="np. Warszawa – Kraków"
+                      TextColor="#212121"
+                      PlaceholderColor="#6E6E6E"
+                       Margin="12,4"/>
+            </Border>
+
+            <!-- Stan licznika -->
+            <Label Text="STAN LICZNIKA (km)"
+                   FontSize="11" FontAttributes="Bold" TextColor="#888"
+                   Margin="4,0,0,6"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,0,0,16">
+
+                <Border Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1" Stroke="#E0E0E0">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="Start" FontSize="10" TextColor="#AAA" Margin="12,8,12,0"/>
+                        <Entry x:Name="EntryKmStart"
+                               Placeholder="0"
+                               TextColor="#212121"
+                               PlaceholderColor="#6E6E6E"
+                               Keyboard="Numeric"
+                               TextChanged="OnKmChanged"
+                               Margin="12,0,12,6"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1" Stroke="#E0E0E0">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="Koniec" FontSize="10" TextColor="#AAA" Margin="12,8,12,0"/>
+                        <Entry x:Name="EntryKmKoniec"
+                               Placeholder="0"
+                               TextColor="#212121"
+                               PlaceholderColor="#6E6E6E"
+                               Keyboard="Numeric"
+                               TextChanged="OnKmChanged"
+                               Margin="12,0,12,6"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <HorizontalStackLayout Margin="0,0,0,12" Spacing="10">
+                <CheckBox x:Name="CheckCzyPominietoTrase" VerticalOptions="Center" />
+                <Label Text="Poprzednia trasa nie zostala zarejestrowana"
+                       VerticalOptions="Center"
+                       FontSize="13"
+                       TextColor="#555" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="LblLicznikHint"
+                   Text=""
+                   FontSize="12"
+                   TextColor="#555"
+                   Margin="0,0,0,16"/>
+
+            <!-- Wyliczona odległość -->
+            <Border BackgroundColor="{StaticResource Secondary}"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0"
+                    Padding="16,14"
+                    Margin="0,0,0,24">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="Przebyta odległość:"
+                           FontSize="15" TextColor="#444"
+                           VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           x:Name="LblOdleglosc"
+                           Text="— km"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           HorizontalOptions="End"/>
+                </Grid>
+            </Border>
+
+            <!-- Zapisz -->
+                <Button x:Name="BtnZapisz"
+                    Text="Zapisz przejazd"
+                    Clicked="OnZapiszClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="52"
+                    Margin="0,0,0,24"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_pojazdow.Pages.DashboardPage"
+             Title="Panel"
+             BackgroundColor="#F0F4F8">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Profil" Clicked="OnProfilClicked" />
+        <ToolbarItem Text="Wyloguj" Clicked="OnWylogujClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="LblWitaj"
+                       Text="Witaj!"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" />
+                <Label Text="Wybierz działalność"
+                       FontSize="14"
+                       TextColor="#888" />
+            </VerticalStackLayout>
+
+            <!-- Grid kafelków -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                <!-- Przejazdy -->
+                <Border Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0">
+                    <Grid RowDefinitions="*,Auto" 
+                          Padding="16,20"
+                          BackgroundColor="{StaticResource Secondary}">
+                        <Label Grid.Row="0"
+                               Text="📍"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Przejazdy"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Zarządzaj trasami"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPrzejazdyClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+                <!-- Tankowanie -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0">
+                    <Grid RowDefinitions="*,Auto"
+                          Padding="16,20"
+                          BackgroundColor="#FFF3E0">
+                        <Label Grid.Row="0"
+                               Text="⛽"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Tankowanie"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#FF9800"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Rejestruj paliwo"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTankowanieClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+                <!-- Logi audytowe (tylko dla księgowej) -->
+                <Border x:Name="LogiPanel"
+                        Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0"
+                        IsVisible="False">
+                    <Grid RowDefinitions="*,Auto"
+                          Padding="16,20"
+                          BackgroundColor="#F3E5F5">
+                        <Label Grid.Row="0"
+                               Text="📋"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Logi"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#9C27B0"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Historia zmian"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLogiClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+                <!-- Widok ogólny -->
+                <Border Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0">
+                    <Grid RowDefinitions="*,Auto"
+                          Padding="16,20"
+                          BackgroundColor="#E8F5E9">
+                        <Label Grid.Row="0"
+                               Text="📊"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Statystyki"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#4CAF50"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Widok ogólny"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnStatystykiClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="KierownikPanel"
+                        Grid.Row="2" Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0"
+                        IsVisible="False">
+                    <Grid RowDefinitions="*,Auto"
+                          Padding="16,20"
+                          BackgroundColor="#EDE7F6">
+                        <Label Grid.Row="0"
+                               Text="🗓"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Planowanie"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#5E35B1"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Przydzialy i trasy"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlanowanieClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="PlanowaneTrasyPanel"
+                        Grid.Row="2" Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#E8E8E8"
+                        StrokeThickness="1"
+                        Padding="0"
+                        IsVisible="False">
+                    <Grid RowDefinitions="*,Auto"
+                          Padding="16,20"
+                          BackgroundColor="#FFF8E1">
+                        <Label Grid.Row="0"
+                               Text="🚗"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center">
+                            <Label Text="Moje plany"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#EF6C00"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Zaplanowane trasy"
+                                   FontSize="12"
+                                   TextColor="#555"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlanowaneTrasyClicked" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

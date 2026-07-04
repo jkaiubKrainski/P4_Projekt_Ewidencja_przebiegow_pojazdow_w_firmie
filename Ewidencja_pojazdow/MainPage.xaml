@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Ewidencja_pojazdow.Models"
+             x:Class="Ewidencja_pojazdow.MainPage"
+             Title="Ewidencja Przebiegów"
+             BackgroundColor="#F0F4F8">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Wyloguj" Clicked="OnWylogujClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Karty podsumowania -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12"
+              Padding="16,16,16,8">
+
+            <Border Grid.Column="0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1" Stroke="#E8E8E8"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="LblKmMiesiac"
+                           Text="0 km"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="Km w tym miesiącu"
+                           FontSize="11" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1" Stroke="#E8E8E8"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="LblLiczbaWpisow"
+                           Text="0"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+                    <Label Text="Wpisów ogółem"
+                           FontSize="11" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+
+        <!-- Lista przejazdów -->
+        <CollectionView Grid.Row="1"
+                        x:Name="ListaWpisow"
+                        SelectionMode="Single"
+                        SelectionChanged="OnWpisSelected">
+
+            <CollectionView.Header>
+                <Label Text="PRZEJAZDY"
+                       FontSize="11" FontAttributes="Bold" TextColor="#888"
+                       Padding="16,4,16,8"/>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:WpisEwidencji">
+                    <Border Margin="16,4"
+                            BackgroundColor="White"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1" Stroke="#E8E8E8"
+                            Padding="16,14">
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto,Auto"
+                              RowSpacing="4">
+
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Pojazd.NazwaWyswietlana}"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding Data, StringFormat='{0:dd.MM.yyyy}'}"
+                                   FontSize="12" TextColor="Gray"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Kierowca}"
+                                   FontSize="13" TextColor="#555"/>
+
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="{Binding CelPodrozy}"
+                                   FontSize="12" TextColor="#888"/>
+
+                            <Border Grid.Row="2" Grid.Column="1"
+                                    BackgroundColor="{StaticResource Secondary}"
+                                    StrokeShape="RoundRectangle 10"
+                                    StrokeThickness="0"
+                                    Padding="10,4"
+                                    HorizontalOptions="End">
+                                <Label Text="{Binding PrzebytaOdleglosc, StringFormat='{0} km'}"
+                                       FontSize="12" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"/>
+                            </Border>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="10"
+                                     Padding="40">
+                    <Label Text="Brak wpisów"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="#AAAAAA"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Dodaj pierwszy przejazd klikając przycisk poniżej."
+                           FontSize="14" TextColor="#BBBBBB"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+        <!-- Przycisk dodawania -->
+        <Button Grid.Row="2"
+                Text="+ Dodaj przejazd"
+                Clicked="OnDodajWpisClicked"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                FontSize="16" FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="52"
+                Margin="16,12"/>
+
+    </Grid>
+
+</ContentPage>

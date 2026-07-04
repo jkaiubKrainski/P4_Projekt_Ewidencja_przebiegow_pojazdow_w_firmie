@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_pojazdow.Pages.StatystykiPage"
+             Title="Statystyki"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Podsumowanie -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="#E8F5E9"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="LblLacznaLiczbaWpisow"
+                               Text="0"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="#4CAF50"/>
+                        <Label Text="Przejazdy razem"
+                               FontSize="12" TextColor="#555"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="#E3F2FD"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="LblLacznaLiczbaKm"
+                               Text="0 km"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"/>
+                        <Label Text="Km całe"
+                               FontSize="12" TextColor="#555"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="#FFF3E0"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="LblLacznaKwotaTankowania"
+                               Text="0 PLN"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="#FF9800"/>
+                        <Label Text="Wydano na paliwo"
+                               FontSize="12" TextColor="#555"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="#F3E5F5"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="LblLacznaLiczbaLitrow"
+                               Text="0 L"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="#9C27B0"/>
+                        <Label Text="Paliwa użyto"
+                               FontSize="12" TextColor="#555"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Pracownicy -->
+            <Label Text="PRACOWNICY"
+                   FontSize="12" FontAttributes="Bold" TextColor="#888"
+                   Margin="0,12,0,0"/>
+
+            <CollectionView x:Name="ListaPracownikow">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4"
+                                BackgroundColor="White"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="1" Stroke="#E8E8E8"
+                                Padding="16">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding ImieNazwisko, StringFormat='👤 {0}'}"
+                                       FontSize="14" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"/>
+                                <Label Text="{Binding KosztTankowanText}"
+                                    FontSize="12"
+                                    TextColor="#555"/>
+                                <Label Text="{Binding SrednieSpalanieText}"
+                                    FontSize="12"
+                                    TextColor="#888"/>
+                            </VerticalStackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPracownikSelected" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

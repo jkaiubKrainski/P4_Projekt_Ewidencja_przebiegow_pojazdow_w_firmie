@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Ewidencja_pojazdow.Models"
+             x:Class="Ewidencja_pojazdow.Pages.PlanowanieTrasPage"
+             Title="Planowanie tras"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Button Text="+ Dodaj pojazd"
+                    Clicked="OnDodajPojazdClicked"
+                    BackgroundColor="#2E7D32"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    IsVisible="False"
+                    x:Name="BtnDodajPojazd" />
+
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12" Stroke="#E8E8E8" StrokeThickness="1" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Pracownik" FontSize="12" TextColor="#555" />
+                    <Picker x:Name="PickerPracownik" ItemDisplayBinding="{Binding ImieNazwisko}" />
+
+                    <Label Text="Pojazd" FontSize="12" TextColor="#555" />
+                    <Picker x:Name="PickerPojazd" ItemDisplayBinding="{Binding NazwaWyswietlana}" />
+
+                    <Label Text="Data" FontSize="12" TextColor="#555" />
+                    <DatePicker x:Name="DatePickerData" />
+
+                    <Label Text="Cel podrozy" FontSize="12" TextColor="#555" />
+                    <Entry x:Name="EntryCel" Placeholder="Np. spotkanie handlowe" />
+
+                    <Label Text="Trasa" FontSize="12" TextColor="#555" />
+                    <Entry x:Name="EntryTrasa" Placeholder="Np. Warszawa - Lublin" />
+
+                    <Button Text="Zapisz plan"
+                            Clicked="OnZapiszClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView x:Name="ListaZaplanowanychTras">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:PlanowanaTrasa">
+                        <Border Margin="0,4" BackgroundColor="White" StrokeShape="RoundRectangle 12" Stroke="#E8E8E8" StrokeThickness="1" Padding="16">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding PracownikLogin}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                                <Label Text="{Binding Data, StringFormat='Data: {0:dd.MM.yyyy}'}" FontSize="12" TextColor="#555" />
+                                <Label Text="{Binding Trasa}" FontSize="12" TextColor="#666" />
+                                <Label Text="{Binding Pojazd.NazwaWyswietlana}" FontSize="12" TextColor="#888" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
